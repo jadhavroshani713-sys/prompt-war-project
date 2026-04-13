@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Assistant</title>
+    <meta name="description" content="AI powered student assistant, track tasks, write notes, and chat with Google Gemini.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <main id="app-container">
+        <!-- Auth Section -->
+        <section id="auth-section" class="glass-panel fade-in" aria-labelledby="auth-title">
+            <h1 id="auth-title">Welcome to Smart Assistant</h1>
+            <p class="subtitle">Log in to manage your tasks and chat with AI.</p>
+            <form id="auth-form" aria-label="Login or Register Form">
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required aria-required="true" placeholder="student@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required aria-required="true" placeholder="••••••••">
+                </div>
+                <div class="button-group">
+                    <button type="button" id="btn-login" class="btn primary">Login</button>
+                    <button type="button" id="btn-register" class="btn secondary">Register</button>
+                </div>
+                <p id="auth-message" class="message error hidden" role="alert"></p>
+            </form>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="hidden fade-in" aria-label="Dashboard">
+            <header>
+                <h2>Dashboard</h2>
+                <div class="user-info">
+                     <span id="user-email"></span>
+                     <button id="btn-settings" class="btn secondary small">Settings (API Key)</button>
+                     <button id="btn-logout" class="btn text-btn">Logout</button>
+                </div>
+            </header>
+            
+            <!-- Settings Modal -->
+            <div id="settings-modal" class="hidden glass-panel fade-in" style="position: absolute; top: 10%; left: 50%; transform: translateX(-50%); width: 90%; max-width: 500px; z-index: 100;">
+                <h3>App Settings</h3>
+                <div class="input-group">
+                    <label for="api-key-input">Google Gemini API Key</label>
+                    <input type="password" id="api-key-input" placeholder="AIzaSy..." aria-label="API Key">
+                    <p class="subtitle" style="margin-top:0.5rem; margin-bottom:0">Required for real AI responses. Saved locally to your browser.</p>
+                </div>
+                <div class="button-group" style="justify-content: flex-end;">
+                    <button id="btn-save-settings" class="btn primary small">Save & Close</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Task Manager -->
+                <div class="glass-panel widget fade-in-up" aria-labelledby="task-viewer">
+                    <h3 id="task-viewer">My Tasks</h3>
+                    <form id="task-form" aria-label="Add new task">
+                        <input type="text" id="new-task-title" placeholder="New assignment..." required aria-label="Task title">
+                        <button type="submit" class="btn primary small">Add</button>
+                    </form>
+                    <ul id="task-list" aria-label="Task List">
+                        <!-- Tasks go here -->
+                    </ul>
+                </div>
+
+                <!-- AI Chat -->
+                <div class="glass-panel widget fade-in-up delay-1" aria-labelledby="ai-chat">
+                    <h3 id="ai-chat">Gemini AI Assistant</h3>
+                    <div id="chat-window" role="log" aria-live="polite">
+                        <div class="message ai-message">Hello! I am your Smart Student Assistant powered by Google Gemini. How can I help you today?</div>
+                    </div>
+                    <form id="chat-form" aria-label="Chat input">
+                        <input type="text" id="chat-input" placeholder="Ask a question..." required aria-label="Ask AI">
+                        <button type="submit" class="btn primary small" id="btn-send-chat">Send</button>
+                    </form>
+                </div>
+                
+                <!-- Cloud Notes Upload Placeholder -->
+                <div class="glass-panel widget fade-in-up delay-2" aria-labelledby="cloud-notes">
+                     <h3 id="cloud-notes">Cloud Notes</h3>
+                     <p class="subtitle">Upload notes to Google Cloud Storage to get AI summaries.</p>
+                     <div class="upload-area" style="text-align: center; border: 2px dashed rgba(255,255,255,0.2); border-radius: 8px; padding: 2rem;">
+                         <input type="file" id="note-upload" aria-label="Upload note file" style="display: none;">
+                         <button type="button" class="btn secondary" onclick="document.getElementById('note-upload').click()">Choose File</button>
+                         <p class="mt-2" style="font-size: 0.8rem; color: #94a3b8;">Supports PDF, DOCX</p>
+                         <button id="btn-upload" class="btn primary small mt-2" disabled>Upload to GCS</button>
+                     </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

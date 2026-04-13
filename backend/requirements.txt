@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+PyJWT
+passlib
+bcrypt
+python-multipart
+google-generativeai
+google-cloud-storage
+pytest
+httpx
+pytest-asyncio
